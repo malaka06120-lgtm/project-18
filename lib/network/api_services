@@ -1,0 +1,19 @@
+import'package:dio/dio.dart';
+import'package:project_18/model/items.dart';
+class ApiServices {
+  Dio dio = Dio();
+  Future<List<CoinsModel>> getCoins() async{
+    Response response = await dio.get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,tether,ripple,binancecoin,solana,usd-coin,staked-ether&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h");
+    List<dynamic> json = response.data;
+    List<CoinsModel> coins = [];
+    for(var item in json){
+      coins.add(
+        CoinsModel(id:"",symbol:"",image:"",name:"");
+      );
+
+    }
+    return coins;
+  }
+}
+
+
